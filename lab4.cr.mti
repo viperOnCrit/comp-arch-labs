@@ -28,7 +28,13 @@ Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 
 -- Loading entity mips_equal
 ** Note: C:/Users/zoome/Documents/GitHub/comp-arch-lab4/lab4_mips_v7.vhd(283): VHDL Compiler exiting
 
-} {7.0 8.0 9.0 11.0 12.0 13.0} {}} C:/Users/zoome/Documents/GitHub/comp-arch-lab4/lab4_datapath_v6.vhd {1 {vcom -work work -2002 -explicit -stats=none C:/Users/zoome/Documents/GitHub/comp-arch-lab4/lab4_datapath_v6.vhd
+} {7.0 8.0 9.0 11.0 12.0 13.0} {}} C:/Users/zoome/Documents/GitHub/comp-arch-lab4/bva-b.vhd {1 {vcom -work work -2002 -explicit -stats=none C:/Users/zoome/Documents/GitHub/comp-arch-lab4/bva-b.vhd
+Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+-- Loading package STANDARD
+-- Compiling package body bv_arithmetic
+-- Loading package bv_arithmetic
+
+} {} {}} C:/Users/zoome/Documents/GitHub/comp-arch-lab4/lab4_datapath_v6.vhd {1 {vcom -work work -2002 -explicit -stats=none C:/Users/zoome/Documents/GitHub/comp-arch-lab4/lab4_datapath_v6.vhd
 Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
 -- Loading package STANDARD
 -- Compiling package dlx_types
@@ -47,12 +53,6 @@ Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 
 -- Compiling architecture behaviour of DM
 -- Compiling entity IM
 -- Compiling architecture behaviour of IM
-
-} {} {}} C:/Users/zoome/Documents/GitHub/comp-arch-lab4/bva-b.vhd {1 {vcom -work work -2002 -explicit -stats=none C:/Users/zoome/Documents/GitHub/comp-arch-lab4/bva-b.vhd
-Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
--- Loading package STANDARD
--- Compiling package body bv_arithmetic
--- Loading package bv_arithmetic
 
 } {} {}} C:/Users/zoome/Documents/GitHub/comp-arch-lab4/bva.vhd {1 {vcom -work work -2002 -explicit -stats=none C:/Users/zoome/Documents/GitHub/comp-arch-lab4/bva.vhd
 Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
