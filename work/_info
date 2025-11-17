@@ -1,0 +1,429 @@
+m255
+K4
+z2
+!s11e vcom 2020.1 2020.02, Feb 28 2020
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+dC:/intelFPGA/20.1
+Eadd4
+Z0 w1763399140
+Z1 DPx4 work 13 bv_arithmetic 0 22 LZgoU72;<NkmOWPlz8?Of2
+Z2 DPx4 work 9 dlx_types 0 22 Eo_OklE4DDbl`WRV2CZ0c2
+!i122 3
+Z3 dC:/Users/zoome/Documents/GitHub/comp-arch-lab4
+Z4 8C:/Users/zoome/Documents/GitHub/comp-arch-lab4/lab4_datapath_v6.vhd
+Z5 FC:/Users/zoome/Documents/GitHub/comp-arch-lab4/lab4_datapath_v6.vhd
+l0
+L76 1
+VHX:bZBbZ7h8g6M6=d;m9R2
+!s100 K>OEIgH<P>kgH[5[nCAal2
+Z6 OV;C;2020.1;71
+32
+Z7 !s110 1763399316
+!i10b 1
+Z8 !s108 1763399316.000000
+Z9 !s90 -reportprogress|300|-work|work|-2002|-explicit|-stats=none|C:/Users/zoome/Documents/GitHub/comp-arch-lab4/lab4_datapath_v6.vhd|
+Z10 !s107 C:/Users/zoome/Documents/GitHub/comp-arch-lab4/lab4_datapath_v6.vhd|
+!i113 1
+Z11 o-work work -2002 -explicit
+Z12 tExplicit 1 CvgOpt 0
+Ealu
+R0
+R1
+R2
+!i122 3
+R3
+R4
+R5
+l0
+L20 1
+ViK@=]6ZdkB<QN>De2Y8nb2
+!s100 SKoQWP2Y00U?>@Um=VLk<2
+R6
+32
+R7
+!i10b 1
+R8
+R9
+R10
+!i113 1
+R11
+R12
+Pbv_arithmetic
+!i122 0
+R0
+R3
+8C:/Users/zoome/Documents/GitHub/comp-arch-lab4/bva.vhd
+FC:/Users/zoome/Documents/GitHub/comp-arch-lab4/bva.vhd
+l0
+L15 1
+VLZgoU72;<NkmOWPlz8?Of2
+!s100 DK;Y`J0lJAh`j:XUgQ7B<1
+R6
+32
+b1
+R7
+!i10b 1
+!s108 1763399315.000000
+!s90 -reportprogress|300|-work|work|-2002|-explicit|-stats=none|C:/Users/zoome/Documents/GitHub/comp-arch-lab4/bva.vhd|
+!s107 C:/Users/zoome/Documents/GitHub/comp-arch-lab4/bva.vhd|
+!i113 1
+R11
+R12
+Bbody
+R1
+!i122 1
+8C:/Users/zoome/Documents/GitHub/comp-arch-lab4/bva-b.vhd
+FC:/Users/zoome/Documents/GitHub/comp-arch-lab4/bva-b.vhd
+l0
+L1 1
+VIOX_LK53`U3VRDI:D^iY00
+!s100 ;^d^hPQojBY3:39_Lf`ZP1
+R6
+32
+R7
+!i10b 1
+R8
+!s90 -reportprogress|300|-work|work|-2002|-explicit|-stats=none|C:/Users/zoome/Documents/GitHub/comp-arch-lab4/bva-b.vhd|
+!s107 C:/Users/zoome/Documents/GitHub/comp-arch-lab4/bva-b.vhd|
+!i113 1
+R11
+R12
+Pdlx_types
+!i122 3
+R0
+R3
+R4
+R5
+l0
+L3 1
+VEo_OklE4DDbl`WRV2CZ0c2
+!s100 Q@j@;9cQb0G<aNlj6<`Ie0
+R6
+32
+R7
+!i10b 1
+R8
+R9
+R10
+!i113 1
+R11
+R12
+Edm
+R0
+R1
+R2
+!i122 3
+R3
+R4
+R5
+l0
+L96 1
+Vc155LNz3GS`fOkhXN81^Y1
+!s100 KNZkoA_9dXd71VW^5T;WW0
+R6
+32
+R7
+!i10b 1
+R8
+R9
+R10
+!i113 1
+R11
+R12
+Abehaviour
+R1
+R2
+DEx4 work 2 dm 0 22 c155LNz3GS`fOkhXN81^Y1
+!i122 3
+l108
+L106 26
+V6JAGmjBeZOP@KD7?K1J3o2
+!s100 Jbi3MMDYS]d;2mTGCW2`33
+R6
+32
+R7
+!i10b 1
+R8
+R9
+R10
+!i113 1
+R11
+R12
+Eim
+R0
+R1
+R2
+!i122 3
+R3
+R4
+R5
+l0
+L136 1
+VlST]U5H5T[cRV@8]doe1_3
+!s100 ^B=^gajaMKo6TOdY0<iao3
+R6
+32
+R7
+!i10b 1
+R8
+R9
+R10
+!i113 1
+R11
+R12
+Abehaviour
+R1
+R2
+DEx4 work 2 im 0 22 lST]U5H5T[cRV@8]doe1_3
+!i122 3
+l146
+L144 24
+VV;2BD5U6cDgU=0@z`bQc73
+!s100 6V<O`N]S1<1l@iK[R;X?S1
+R6
+32
+R7
+!i10b 1
+R8
+R9
+R10
+!i113 1
+R11
+R12
+Eindex_mux
+R0
+R2
+!i122 3
+R3
+R4
+R5
+l0
+L61 1
+VdB_7;<<JG>U6z[V0CPThK0
+!s100 L7ERX>SQCWN86j8mfX0Pl1
+R6
+32
+R7
+!i10b 1
+R8
+R9
+R10
+!i113 1
+R11
+R12
+Emips
+R0
+R2
+!i122 4
+R3
+8C:/Users/zoome/Documents/GitHub/comp-arch-lab4/lab4_mips_v7.vhd
+FC:/Users/zoome/Documents/GitHub/comp-arch-lab4/lab4_mips_v7.vhd
+l0
+L5 1
+V[ez2n5WSeMWDNCCY]hb1;1
+!s100 Da3GOZmU3:ANdmPZ>GL3G3
+R6
+32
+R7
+!i10b 1
+R8
+!s90 -reportprogress|300|-work|work|-2002|-explicit|-stats=none|C:/Users/zoome/Documents/GitHub/comp-arch-lab4/lab4_mips_v7.vhd|
+!s107 C:/Users/zoome/Documents/GitHub/comp-arch-lab4/lab4_mips_v7.vhd|
+!i113 1
+R11
+R12
+Emips_bit_register
+R0
+R2
+!i122 3
+R3
+R4
+R5
+l0
+L47 1
+V;N8jF3:IA@;A:BLDO1aU:3
+!s100 SBkNonHSn^LKc=X;Z3h@G0
+R6
+32
+R7
+!i10b 1
+R8
+R9
+R10
+!i113 1
+R11
+R12
+Emips_controller
+R0
+Z13 DPx4 work 9 dlx_types 0 22 ]OMfHeHXNQZHbGToETz@]2
+R1
+!i122 2
+R3
+Z14 8C:/Users/zoome/Documents/GitHub/comp-arch-lab4/lab4_control_v5.vhd
+Z15 FC:/Users/zoome/Documents/GitHub/comp-arch-lab4/lab4_control_v5.vhd
+l0
+L38 1
+VehHUel2i]HEQEA>RSXT802
+!s100 ]F_NT2MT]BYB^SjG^BaIG0
+R6
+32
+R7
+!i10b 1
+R8
+Z16 !s90 -reportprogress|300|-work|work|-2002|-explicit|-stats=none|C:/Users/zoome/Documents/GitHub/comp-arch-lab4/lab4_control_v5.vhd|
+Z17 !s107 C:/Users/zoome/Documents/GitHub/comp-arch-lab4/lab4_control_v5.vhd|
+!i113 1
+R11
+R12
+Abehavior
+R13
+R1
+DEx4 work 15 mips_controller 0 22 ehHUel2i]HEQEA>RSXT802
+!i122 2
+l70
+L68 34
+V5zO]?Bid7j0o8[1X_OOlH0
+!s100 @d:ZLMBdM8H^ha;Nj^A]P0
+R6
+32
+R7
+!i10b 1
+R8
+R16
+R17
+!i113 1
+R11
+R12
+Emips_decoder
+R0
+R13
+R1
+!i122 2
+R3
+R14
+R15
+l0
+L17 1
+V`i8FPBEaFejmY:E@i4GPn0
+!s100 MT6D1n9>dL8>^EdNfz2bA3
+R6
+32
+R7
+!i10b 1
+R8
+R16
+R17
+!i113 1
+R11
+R12
+Emips_equal
+R0
+R2
+!i122 3
+R3
+R4
+R5
+l0
+L28 1
+V8]oCz;MmUNkMaUBGH=G>b1
+!s100 @c<[aJ0??iaXzOWEBWnhz2
+R6
+32
+R7
+!i10b 1
+R8
+R9
+R10
+!i113 1
+R11
+R12
+Emips_register
+R0
+R2
+!i122 3
+R3
+R4
+R5
+l0
+L40 1
+VOP8U@S8TzK@jLPIIB;IUj3
+!s100 WcP3oAkZR;=F_fm9KJfN80
+R6
+32
+R7
+!i10b 1
+R8
+R9
+R10
+!i113 1
+R11
+R12
+Emux
+R0
+R2
+!i122 3
+R3
+R4
+R5
+l0
+L54 1
+VIBEVaFf;7T;RBR<7JBX`j0
+!s100 DkjcMz[iEW;4FC5<QdJV=2
+R6
+32
+R7
+!i10b 1
+R8
+R9
+R10
+!i113 1
+R11
+R12
+Eregfile
+R0
+R1
+R2
+!i122 3
+R3
+R4
+R5
+l0
+L84 1
+VN]deZcFb=:eg4NCGJA4:c3
+!s100 I7nn2:LCz>MQFS;=9XAS83
+R6
+32
+R7
+!i10b 1
+R8
+R9
+R10
+!i113 1
+R11
+R12
+Esign_extend
+R0
+R2
+!i122 3
+R3
+R4
+R5
+l0
+L68 1
+V1[oKS0FM;FIDlA14_NKh=2
+!s100 WLRgiQCLl9Ho?Al@@@Uf83
+R6
+32
+R7
+!i10b 1
+R8
+R9
+R10
+!i113 1
+R11
+R12

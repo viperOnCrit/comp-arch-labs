@@ -1,0 +1,7 @@
+# Compile of bva.vhd was successful.
+# Compile of bva-b.vhd was successful.
+# Compile of dlx-types.vhd was successful.
+# Compile of lab4_control_v5.vhd was successful.
+# Compile of lab4_datapath_v6.vhd was successful.
+# Compile of lab4_mips_v7.vhd failed with 6 errors.
+# 6 compiles, 1 failed with 6 errors.

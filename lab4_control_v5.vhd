@@ -73,20 +73,22 @@ begin  -- behavior
      -- cuurent state of the machine 
      type state_type is range 1 to 5;                                
      variable state: state_type := 1;
+   -- current instruction register (process-local)
+   variable current_instruction: dlx_word := (others => '0');
                                
   begin                                
      if clock'event and clock = '1' then
        case state is 
-         when 1 =>
+         when 1 => --fetch cycle, use IM to get instruction
 		-- your code to set control signals for cycle 1 goes here
-            state := 2;      
-         when 2 =>
+            state := 2;       
+         when 2 => -- decode cycle, decode instruction and read from dlx_register
             state := 3; 
-         when 3 =>
+         when 3 => -- execute cycle, use alu to do the operation
             state := 4; 
-         when 4 =>
+         when 4 => -- memory cycle, 
             state := 5; 
-         when 5 =>
+         when 5 =>  -- write-back cycle
             state := 1; 
          when others => null;
        end case;
