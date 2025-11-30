@@ -25,6 +25,39 @@ entity mips_decoder is
   ); 
 end mips_decoder;
 
+architecture behavior of mips_decoder is
+  mips_decoderProcess : process(instruction) is
+  variable opcodeTemp : opcode_type;
+  begin
+        opcodeTemp := instruction(5 downto 0);
+        opcode <= opcodeTemp
+        -- R type (opcode 000000)
+        if opcodeTemp == '000000' then
+          regOp1 <= instruction(10 downto 6);
+          regOp2 <= instruction(15 downto 11);
+          regDest <= instruction(19 downto 15) + instruction(24 downto 20);
+          alu_func <= (31 downto 25);
+          
+        -- J type (Opcode 00001x)
+        elsif opcodeTemp(5 downto 1) == '00001' then
+          immediate <= (31 downto 6);
+
+        --Coprocessor instructions (opcode 0100xx) 
+        elsif opcodeTemp(5 downto 2) == '0100' then
+           --do nothing?
+      
+        -- I type (all opcodes except 000000, 00001x, and 0100xx)
+        else then
+          regOp1 <= instruction(10 downto 6);
+          regOp2 <= instruction(15 downto 11);
+          immediate <= (31 downto 16);
+
+
+        end if;
+
+  end process mips_decoderProcess;   
+
+  end behavior;
 
 use work.bv_arithmetic.all;
 use work.dlx_types.all;
@@ -79,10 +112,13 @@ begin  -- behavior
   begin                                
      if clock'event and clock = '1' then
        case state is 
-         when 1 => --fetch cycle, use IM to get instruction
+         when 1 => --fetch cycle, use IM to get instruction (op code is bit 0-6)
 		-- your code to set control signals for cycle 1 goes here
+    
+
             state := 2;       
          when 2 => -- decode cycle, decode instruction and read from dlx_register
+         -- use decoder here
             state := 3; 
          when 3 => -- execute cycle, use alu to do the operation
             state := 4; 
