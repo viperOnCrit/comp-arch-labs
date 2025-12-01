@@ -143,7 +143,7 @@ begin  -- behavior
 
                 --SLT, SLTU
               
-            --j type (Opcode 00001x)                    not implementing yet
+            --J type (Opcode 00001x)                    not implementing yet
               elsif opcodeTemp(5 downto 1) == B"00001" then
 
             --Coprocessor instructions (opcode 0100xx)  not implementing
@@ -152,6 +152,12 @@ begin  -- behavior
 
             -- I type (all opcodes except 000000, 00001x, and 0100xx)
               else then
+
+                --ADDI
+
+                --ANDI
+
+            end if;
           
       
 --  For memory reference operations: 
