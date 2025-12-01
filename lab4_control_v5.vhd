@@ -32,25 +32,25 @@ architecture behavior of mips_decoder is
         opcodeTemp := instruction(5 downto 0);
         opcode <= opcodeTemp
         -- R type (opcode 000000)
-        if opcodeTemp == '000000' then
-          regOp1 <= instruction(10 downto 6);
-          regOp2 <= instruction(15 downto 11);
-          regDest <= instruction(19 downto 15);
-          alu_func <= (31 downto 25);
+          if opcodeTemp == B"000000" then
+            regOp1 <= instruction(10 downto 6);
+            regOp2 <= instruction(15 downto 11);
+            regDest <= instruction(19 downto 15);
+            alu_func <= (31 downto 25);
           
         -- J type (Opcode 00001x)
-        elsif opcodeTemp(5 downto 1) == '00001' then
-          immediate <= (31 downto 6);
+          elsif opcodeTemp(5 downto 1) == B"00001" then
+            immediate <= (31 downto 6);
 
-        --Coprocessor instructions (opcode 0100xx) 
-        elsif opcodeTemp(5 downto 2) == '0100' then
-           --do nothing?
+        --Coprocessor instructions (opcode 0100xx)  not implementing
+          elsif opcodeTemp(5 downto 2) == B"0100" then
+            --do nothing
       
         -- I type (all opcodes except 000000, 00001x, and 0100xx)
-        else then
-          regOp1 <= instruction(10 downto 6);
-          regOp2 <= instruction(15 downto 11);
-          immediate <= (31 downto 16);
+          else then
+            regOp1 <= instruction(10 downto 6);
+            regOp2 <= instruction(15 downto 11);
+            immediate <= (31 downto 16);
 
 
         end if;
@@ -116,16 +116,44 @@ begin  -- behavior
 		-- your code to set control signals for cycle 1 goes here
     --IR <-  InstructionMemory[PC] 
   
-    --NPC <- PC + 4 
+    --NPC <- PC + 4  (use the add4.vhd for this)
 
             state := 2;       
          when 2 => -- decode cycle, decode instruction and read from dlx_register
-        --A <- Registers[rs] 
+        --A <- Registers[rs]
+        aluA_mux <- regFileProcess (read_notwrite,clock,regA,regB,data_in) ---FIXME and add aluB_mux as well
         --B <- Registers[rt] 
         --Imm <- sext(immediate field of IR)
 
             state := 3; 
          when 3 => -- execute cycle, use alu to do the operation
+
+            -- R type (opcode 000000)
+              if opcode == B"000000" then
+
+                --ADD, ADDU
+
+                --SUB, SUBU
+
+                --MULT, MULTU
+
+                --AND
+
+                --OR
+
+                --SLT, SLTU
+              
+            --j type (Opcode 00001x)                    not implementing yet
+              elsif opcodeTemp(5 downto 1) == B"00001" then
+
+            --Coprocessor instructions (opcode 0100xx)  not implementing
+              elsif opcodeTemp(5 downto 2) == B"0100" then
+                --do nothing
+
+            -- I type (all opcodes except 000000, 00001x, and 0100xx)
+              else then
+          
+      
 --  For memory reference operations: 
 --     
 --    ALU Output <- A + Imm  
