@@ -26,7 +26,7 @@ entity mips_decoder is
 end mips_decoder;
 
 architecture behavior of mips_decoder is
-  mips_decoderProcess : process(instruction) is
+  mips_decode : process(instruction) is
   variable opcodeTemp : opcode_type;
   begin
         opcodeTemp := instruction(5 downto 0);
@@ -35,7 +35,7 @@ architecture behavior of mips_decoder is
         if opcodeTemp == '000000' then
           regOp1 <= instruction(10 downto 6);
           regOp2 <= instruction(15 downto 11);
-          regDest <= instruction(19 downto 15) + instruction(24 downto 20);
+          regDest <= instruction(19 downto 15);
           alu_func <= (31 downto 25);
           
         -- J type (Opcode 00001x)
@@ -55,7 +55,7 @@ architecture behavior of mips_decoder is
 
         end if;
 
-  end process mips_decoderProcess;   
+  end process mips_decode;   
 
   end behavior;
 
@@ -114,17 +114,73 @@ begin  -- behavior
        case state is 
          when 1 => --fetch cycle, use IM to get instruction (op code is bit 0-6)
 		-- your code to set control signals for cycle 1 goes here
-    
+    --IR <-  InstructionMemory[PC] 
+  
+    --NPC <- PC + 4 
 
             state := 2;       
          when 2 => -- decode cycle, decode instruction and read from dlx_register
-         -- use decoder here
+        --A <- Registers[rs] 
+        --B <- Registers[rt] 
+        --Imm <- sext(immediate field of IR)
+
             state := 3; 
          when 3 => -- execute cycle, use alu to do the operation
+--  For memory reference operations: 
+--     
+--    ALU Output <- A + Imm  
+--   
+--  For register-register ALU operations: 
+--     
+--    ALU Output <- A func B 
+--   
+--  Where func is specified by the opcode and function code. For Register-immediate ALU 
+--  operations:  
+--   
+--    ALU output <- A op Imm 
+--   
+--  Where op is specified by the opcode.   
+--   
+--  For conditional  branch instruction BEQ   (extra credit) you will need to implement an ALU 
+--  function that multiplies the lower input by 4 before adding to the upper input, to compute the 
+--  jump target address.  
+--   
+--    ALU output <- NPC + (Imm << 2)  
+--    Zero <- (A == B)  
+--   
+--  For unconditional branch instructions the immediate is bits 0-25, and it is not multiplied by 4 
+--  before using it as the jump target address. Implementing this instruction (extra credit only) 
+--  requires modification of the datapath and interconnect files.  
+
             state := 4; 
          when 4 => -- memory cycle, 
+ -- For load instruction:  
+ --    
+ --   LMD <- DataMemory[ALU output] 
+ --  
+ -- For store instruction:  
+ --    
+ --   DataMemory[ALU output] <- B 
+ --  
+ -- For all other instructions nothing happens in this cycle.  
+ 
             state := 5; 
          when 5 =>  -- write-back cycle
+      --For ALU operations (reg-reg or reg-imm):  
+ 
+      --  Registers[rd] <- ALU output 
+      -- 
+      --For Load:  
+      --   
+      --  Regs[rd] <- LMD  
+      -- 
+      --For all instructions  except taken branch 
+      -- 
+      --  PC  <- NPC 
+      -- 
+      --For  taken branch   
+      -- 
+      --  PC <- ALU output
             state := 1; 
          when others => null;
        end case;
