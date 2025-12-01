@@ -9,7 +9,7 @@ architecture behavior of sign_extend is
 begin
 		signExtendProcess : process(input) is
 		begin
-			output <= bv_sext(input, 32);
+			output <= bv_sext(input, 32) after 5 ns;
 		end process signExtendProcess;
 end architecture behavior;
 -- use bv_sext

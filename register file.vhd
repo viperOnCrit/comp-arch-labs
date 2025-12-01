@@ -19,9 +19,9 @@ begin
 			if read_notwrite = '0' then --edit mode
 				reg_matrix(bv_to_natural(regA)) := data_in;
 			else      				-- read mode
-				dataA_out <= reg_matrix(bv_to_natural(regA));
+				dataA_out <= reg_matrix(bv_to_natural(regA)) after 5 ns;
 			end if;
-			dataB_out <= reg_matrix(bv_to_natural(regB));
+			dataB_out <= reg_matrix(bv_to_natural(regB)) after 5 ns;
 		end if;
 	end process regFileProcess;
 end architecture behavior; 
