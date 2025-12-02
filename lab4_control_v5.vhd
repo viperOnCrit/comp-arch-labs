@@ -116,16 +116,18 @@ begin  -- behavior
        case state is 
          when 1 => --fetch cycle, use IM to get instruction (op code is bit 0-6)
 		-- your code to set control signals for cycle 1 goes here
-        imm_clock <- '1'; after  5 ns;
-        imm_clock <- '0'; after  5 ns;
-        npc_clock <- '1'; after  5 ns;
-
+        IM_clock <= '1' after  5 ns;
+        npc_clock <= '1' after  5 ns;
+        IR_clock <= '1' after  5 ns;
             state := 2;       
          when 2 => -- decode cycle, decode instruction and read from dlx_register
-        --A <- Registers[rs]
-        aluA_mux <- regFileProcess (read_notwrite,clock,regA,regB,data_in) ---FIXME and add aluB_mux as well
-        --B <- Registers[rt] 
-        --Imm <- sext(immediate field of IR)
+          
+          regA_index_mux <= '0' after  5 ns;
+          reg_readnotwrite <= '1' after  5 ns;
+          reg_clock <= '1' after  5 ns;
+          regA_clock <= '1' after  15 ns;
+          regB_clock <= '1' after  15 ns;
+          imm_clock <= '1' after  5 ns;
 
             state := 3; 
          when 3 => -- execute cycle, use alu to do the operation
@@ -133,7 +135,7 @@ begin  -- behavior
             -- R type (opcode 000000)
               if opcode == B"000000" then
                 -- set alu_signed based on last bit of alu_oper
-                alu_signed <- alu_func(5);
+                alu_signed <= alu_func(5);
 
                 --ADD, ADDU
                   if alu_func(4 downto 0) == B"10000" then
