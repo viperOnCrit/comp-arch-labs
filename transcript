@@ -3,10 +3,11 @@
 # Compile of bva-b.vhd was successful.
 # Compile of dlx_register.vhd was successful.
 # Compile of dlx-types.vhd was successful.
-# Compile of lab4_control_v5.vhd was successful.
+# Compile of lab4_control_v5.vhd failed with 1 errors.
 # Compile of lab4_datapath_v6.vhd was successful.
-# Compile of lab4_mips_v7.vhd failed with 6 errors.
+# Compile of lab4_mips_v7.vhd failed with 3 errors.
 # Compile of mux.vhd was successful.
 # Compile of register file.vhd was successful.
 # Compile of sign_extend.vhd was successful.
-# 11 compiles, 1 failed with 6 errors.
+# Compile of alu.vhd was successful.
+# 12 compiles, 2 failed with 4 errors.

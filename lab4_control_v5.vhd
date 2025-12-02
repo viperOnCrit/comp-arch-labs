@@ -108,7 +108,8 @@ begin  -- behavior
      variable state: state_type := 1;
    -- current instruction register (process-local)
    variable current_instruction: dlx_word := (others => '0');
-                               
+   variable alu_func_trans : alu_operation_code;
+  variable alu_output : dlx_word;
   begin                                
      if clock'event and clock = '1' then
        case state is 
@@ -130,19 +131,36 @@ begin  -- behavior
 
             -- R type (opcode 000000)
               if opcode == B"000000" then
+                -- set alu_signed based on last bit of alu_oper
+                alu_signed <- alu_oper(5);
 
                 --ADD, ADDU
+                  if alu_func(4 downto 0) == B"10000" then
+                    alu_func_trans := B"0000";
 
                 --SUB, SUBU
+                  if alu_func(4 downto 0) == B"10001" then
+                    alu_func_trans := B"0001";
 
                 --MULT, MULTU
-
+                  elsif alu_func(4 downto 0) == B"01100" then
+                    alu_func_trans := B"0100";
+                  
+                --SLT, SLTU set less than
+                elsif alu_func(4 downto 0) == B"10101" then
+                    alu_func_trans := B"1011";
+                
                 --AND
+                  elsif alu_func == B"100100" then
+                    alu_func_trans := B"0010";
+                    
 
                 --OR
+                  elsif alu_func == B"100101" then
+                    alu_func_trans := B"0011";
+                end if;
 
-                --SLT, SLTU
-              
+              alu_output := alu_behav((aluA_mux, aluB_mux,alu_func_trans,alu_signed));
             --J type (Opcode 00001x)                    not implementing yet
               elsif opcodeTemp(5 downto 1) == B"00001" then
 
@@ -156,6 +174,10 @@ begin  -- behavior
                 --ADDI
 
                 --ANDI
+
+                --LW
+
+                --SW
 
             end if;
           
