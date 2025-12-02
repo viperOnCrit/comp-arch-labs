@@ -116,9 +116,9 @@ begin  -- behavior
        case state is 
          when 1 => --fetch cycle, use IM to get instruction (op code is bit 0-6)
 		-- your code to set control signals for cycle 1 goes here
-    --IR <-  InstructionMemory[PC] 
-  
-    --NPC <- PC + 4  (use the add4.vhd for this)
+        imm_clock <- '1'; after  5 ns;
+        imm_clock <- '0'; after  5 ns;
+        npc_clock <- '1'; after  5 ns;
 
             state := 2;       
          when 2 => -- decode cycle, decode instruction and read from dlx_register
@@ -133,36 +133,34 @@ begin  -- behavior
             -- R type (opcode 000000)
               if opcode == B"000000" then
                 -- set alu_signed based on last bit of alu_oper
-                alu_signed <- alu_oper(5);
+                alu_signed <- alu_func(5);
 
                 --ADD, ADDU
                   if alu_func(4 downto 0) == B"10000" then
-                    alu_func_trans := B"0000";
+                    alu_oper <= B"0000";
 
                 --SUB, SUBU
                   if alu_func(4 downto 0) == B"10001" then
-                    alu_func_trans := B"0001";
+                    alu_oper <= B"0001";
 
                 --MULT, MULTU
                   elsif alu_func(4 downto 0) == B"01100" then
-                    alu_func_trans := B"0100";
+                    alu_oper <= B"0100";
                   
                 --SLT, SLTU set less than
                 elsif alu_func(4 downto 0) == B"10101" then
-                    alu_func_trans := B"1011";
+                    alu_oper <= B"1011";
                 
                 --AND
                   elsif alu_func == B"100100" then
-                    alu_func_trans := B"0010";
+                    alu_oper <= B"0010";
                     
-
                 --OR
                   elsif alu_func == B"100101" then
-                    alu_func_trans := B"0011";
+                    alu_oper <= B"0011";
                 end if;
 
-              alu_output := alu_behav((aluA_mux, aluB_mux,alu_func_trans,alu_signed));
-            --J type (Opcode 00001x)                    not implementing yet
+            --J type (Opcode 00001x)                    not implementing
               elsif opcodeTemp(5 downto 1) == B"00001" then
 
             --Coprocessor instructions (opcode 0100xx)  not implementing
@@ -173,7 +171,7 @@ begin  -- behavior
               else then
                 --ADDI
                 if opcode(4 downto 0) == B"10000" then
-                    alu_func_trans := B"0000";
+                    alu_func <= B"0000";
                   if opcode(5) = '1' then
                     alu_signed <= '1';
                   else
@@ -182,7 +180,7 @@ begin  -- behavior
 
                 --ANDI                    
                 elsif opcode == B"00110" then
-                  alu_func_trans := B"0010";
+                  alu_func <= B"0010";
                 
                 -- LW, SW
                 else
@@ -192,9 +190,8 @@ begin  -- behavior
 
             end if;
             if not memInstr then
-              alu_output := alu_behav((aluA_mux, aluB_mux,alu_func_trans,alu_signed));
-
-            state := 4; 
+              
+            state := 4;
          when 4 => -- memory cycle,
          if memInstr then
             if  opcode = B"100011" then  -- load instruction:  
@@ -224,6 +221,27 @@ begin  -- behavior
        end case;
      else
        if clock'event and clock = '0' then 
+
+        aluA_mux: <='0';
+        aluB_mux: <='0';
+        alu_oper: <='0';
+        alu_signed: <='0';
+        write_mux: <='0';
+        ir_clock: <='0';
+        IM_clock: <='0';
+        pc_clock: <='0';
+        npc_clock: <='0';
+        imm_clock: <='0';
+        alu_out_clock: <='0';
+        lmd_clock: <='0';
+        regA_clock,regB_clock: <='0';
+        DM_clock: <='0';
+        DM_readnotwrite: <='0';
+        reg_clock: <='0';
+        reg_readnotwrite: <='0';
+        regA_index_mux: <='0';
+        equal_out:<='0';
+        cond_out:<='0';
 		-- code to reset all the signals at the end of a cyle goes here
        end if;
        
