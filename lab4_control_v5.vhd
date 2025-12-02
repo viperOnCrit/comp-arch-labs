@@ -108,8 +108,9 @@ begin  -- behavior
      variable state: state_type := 1;
    -- current instruction register (process-local)
    variable current_instruction: dlx_word := (others => '0');
-   variable alu_func_trans : alu_operation_code;
-  variable alu_output : dlx_word;
+   variable alu_func_trans : alu_operation_code; -- the translated alu function code
+  variable alu_output : dlx_word; -- output from the alu
+  variable memInstr : boolean;   --if the current instuction is a memory instruction
   begin                                
      if clock'event and clock = '1' then
        case state is 
@@ -128,7 +129,7 @@ begin  -- behavior
 
             state := 3; 
          when 3 => -- execute cycle, use alu to do the operation
-
+            memInstr := false;
             -- R type (opcode 000000)
               if opcode == B"000000" then
                 -- set alu_signed based on last bit of alu_oper
@@ -170,40 +171,37 @@ begin  -- behavior
 
             -- I type (all opcodes except 000000, 00001x, and 0100xx)
               else then
-              if alu_func
-
                 --ADDI
-                if alu_func(4 downto 0) == B"10000" then
+                if opcode(4 downto 0) == B"10000" then
                     alu_func_trans := B"0000";
-                  if alu_func(5) = '1' then
+                  if opcode(5) = '1' then
                     alu_signed <= '1';
                   else
                     alu_signed <= '0';
                   end if;
 
                 --ANDI                    
-                elsif alu_func == B"00110" then
+                elsif opcode == B"00110" then
                   alu_func_trans := B"0010";
+                
+                -- LW, SW
+                else
+                  memInstr := true; --we don't do anything for this cycle, use usefull for the next
+                
                 end if;
 
-                --LW
-
-                --SW
-
             end if;
+            if not memInstr then
+              alu_output := alu_behav((aluA_mux, aluB_mux,alu_func_trans,alu_signed));
 
             state := 4; 
-         when 4 => -- memory cycle, 
- -- For load instruction:  
- --    
- --   LMD <- DataMemory[ALU output] 
- --  
- -- For store instruction:  
- --    
- --   DataMemory[ALU output] <- B 
- --  
- -- For all other instructions nothing happens in this cycle.  
- 
+         when 4 => -- memory cycle,
+         if memInstr then
+            if  opcode = B"100011" then  -- load instruction:  
+               -- LMD <- DataMemory[ALU output] 
+            elsif opcode = B"101011" then  -- store instruction:
+                -- DataMemory[ALU output] <- B 
+         end if; 
             state := 5; 
          when 5 =>  -- write-back cycle
       --For ALU operations (reg-reg or reg-imm):  
