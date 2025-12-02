@@ -170,43 +170,27 @@ begin  -- behavior
 
             -- I type (all opcodes except 000000, 00001x, and 0100xx)
               else then
+              if alu_func
 
                 --ADDI
+                if alu_func(4 downto 0) == B"10000" then
+                    alu_func_trans := B"0000";
+                  if alu_func(5) = '1' then
+                    alu_signed <= '1';
+                  else
+                    alu_signed <= '0';
+                  end if;
 
-                --ANDI
+                --ANDI                    
+                elsif alu_func == B"00110" then
+                  alu_func_trans := B"0010";
+                end if;
 
                 --LW
 
                 --SW
 
             end if;
-          
-      
---  For memory reference operations: 
---     
---    ALU Output <- A + Imm  
---   
---  For register-register ALU operations: 
---     
---    ALU Output <- A func B 
---   
---  Where func is specified by the opcode and function code. For Register-immediate ALU 
---  operations:  
---   
---    ALU output <- A op Imm 
---   
---  Where op is specified by the opcode.   
---   
---  For conditional  branch instruction BEQ   (extra credit) you will need to implement an ALU 
---  function that multiplies the lower input by 4 before adding to the upper input, to compute the 
---  jump target address.  
---   
---    ALU output <- NPC + (Imm << 2)  
---    Zero <- (A == B)  
---   
---  For unconditional branch instructions the immediate is bits 0-25, and it is not multiplied by 4 
---  before using it as the jump target address. Implementing this instruction (extra credit only) 
---  requires modification of the datapath and interconnect files.  
 
             state := 4; 
          when 4 => -- memory cycle, 
