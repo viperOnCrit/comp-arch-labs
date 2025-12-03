@@ -31,18 +31,18 @@ architecture behavior of mips_decoder is
   begin
         opcode <= instruction(31 downto 26);
         -- R type (opcode 000000)
-          if opcode = B"000000" then
+          if instruction(31 downto 26) = B"000000" then
             regOp1 <= instruction(25 downto 21);
             regOp2 <= instruction(20 downto 16);
             regDest <= instruction(15 downto 11);
             alu_func <= instruction(10 downto 0);
           
         -- J type (Opcode 00001x)
-          elsif opcode(5 downto 1) = B"00001" then
-            immediate <= instruction(25 downto 0);
+          elsif instruction(30 downto 26) = B"00001" then
+            immediate <= B"0000000000000000";
 
         --Coprocessor instructions (opcode 0100xx)  not implementing
-          elsif opcode(5 downto 2) = B"0100" then
+          elsif instruction(29 downto 26) = B"0100" then
             --do nothing
       
         -- I type (all opcodes except 000000, 00001x, and 0100xx)
@@ -138,27 +138,27 @@ begin  -- behavior
             -- set alu_signed based on last bit of alu_oper
             alu_signed <= alu_func(5);
           --ADD, ADDU
-            if alu_func(4 downto 0) = B"10000" then
+            if alu_func(5 downto 1) = B"10000" then
               alu_oper <= B"0000";
 
           --SUB, SUBU
-            elsif alu_func(4 downto 0) = B"10001" then
+            elsif alu_func(5 downto 1) = B"10001" then
               alu_oper <= B"0001";
 
           --MULT, MULTU
-            elsif alu_func(4 downto 0) = B"01100" then
+            elsif alu_func(5 downto 1) = B"01100" then
               alu_oper <= B"0100";
               
           --SLT, SLTU set less than
-            elsif alu_func(4 downto 0) = B"10101" then
+            elsif alu_func(5 downto 1) = B"10101" then
                 alu_oper <= B"1011";
               
           --AND
-            elsif alu_func = B"100100" then
+            elsif alu_func(5 downto 0) = B"100100" then
               alu_oper <= B"0010";
                 
           --OR
-            elsif alu_func = B"100101" then
+            elsif alu_func(5 downto 0) = B"100101" then
               alu_oper <= B"0011";
           end if;
         --J type (Opcode 00001x)                    not implementing
@@ -172,10 +172,10 @@ begin  -- behavior
         -- I type (all opcodes except 000000, 00001x, and 0100xx)
           else
             --ADDI
-            if opcode(4 downto 0) = B"10000" then
+            if opcode(5 downto 1) = B"10000" then
                 alu_oper <= B"0000";
             --ANDI                    
-            elsif opcode = B"00110" then
+            elsif opcode = B"001100" then
               alu_oper <= B"0010";
             end if;
         end if;
