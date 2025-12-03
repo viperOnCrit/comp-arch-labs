@@ -130,62 +130,60 @@ begin  -- behavior
 
             state := 3; 
          when 3 => -- execute cycle, use alu to do the operation
-            -- R type (opcode 000000)
-              if opcode = B"000000" then
-                -- set alu_signed based on last bit of alu_oper
-                alu_signed <= alu_func(5);
-
-                --ADD, ADDU
-                  if alu_func(4 downto 0) = B"10000" then
-                    alu_oper <= B"0000";
-
-                --SUB, SUBU
-                  elsif alu_func(4 downto 0) = B"10001" then
-                    alu_oper <= B"0001";
-
-                --MULT, MULTU
-                  elsif alu_func(4 downto 0) = B"01100" then
-                    alu_oper <= B"0100";
-                  
-                  --SLT, SLTU set less than
-                  elsif alu_func(4 downto 0) = B"10101" then
-                      alu_oper <= B"1011";
-                  
-                  --AND
-                  elsif alu_func = B"100100" then
-                    alu_oper <= B"0010";
-                    
-                --OR
-                  elsif alu_func = B"100101" then
-                    alu_oper <= B"0011";
-                  end if;
-            --J type (Opcode 00001x)                    not implementing
-              elsif opcode(5 downto 1) = B"00001" then
-                  -- J-type not implemented: do nothing in execute cycle
-                  null;
-            --Coprocessor instructions (opcode 0100xx)  not implementing
-              elsif opcode(5 downto 2) = B"0100" then
-                --do nothing
-                null;
-            -- I type (all opcodes except 000000, 00001x, and 0100xx)
-              else
-                --ADDI
-                if opcode(4 downto 0) = B"10000" then
-                    alu_oper <= B"0000";
-                  if opcode(5) = '1' then
-                    alu_signed <= '1';
-                  else
-                    alu_signed <= '0';
-                  end if;
-
-                --ANDI                    
-                elsif opcode = B"00110" then
-                  alu_oper <= B"0010";
-
-                end if;
+          if opcode(5) = '1' then --checking for signed or unsigned
+              alu_signed <= '1';
+            else
+              alu_signed <= '0';
             end if;
+        -- R type (opcode 000000)
+          if opcode = B"000000" then
+            -- set alu_signed based on last bit of alu_oper
+            alu_signed <= alu_func(5);
+          --ADD, ADDU
+            if alu_func(4 downto 0) = B"10000" then
+              alu_oper <= B"0000";
+
+          --SUB, SUBU
+            elsif alu_func(4 downto 0) = B"10001" then
+              alu_oper <= B"0001";
+
+          --MULT, MULTU
+            elsif alu_func(4 downto 0) = B"01100" then
+              alu_oper <= B"0100";
+              
+          --SLT, SLTU set less than
+            elsif alu_func(4 downto 0) = B"10101" then
+                alu_oper <= B"1011";
+              
+          --AND
+            elsif alu_func = B"100100" then
+              alu_oper <= B"0010";
+                
+          --OR
+            elsif alu_func = B"100101" then
+              alu_oper <= B"0011";
+          end if;
+        --J type (Opcode 00001x)                    not implementing
+          elsif opcode(5 downto 1) = B"00001" then
+              -- J-type not implemented: do nothing in execute cycle
+            null;
+        --Coprocessor instructions (opcode 0100xx)  not implementing
+          elsif opcode(5 downto 2) = B"0100" then
+              --do nothing
+            null;
+        -- I type (all opcodes except 000000, 00001x, and 0100xx)
+          else
+            --ADDI
+            if opcode(4 downto 0) = B"10000" then
+                alu_oper <= B"0000";
+            --ANDI                    
+            elsif opcode = B"00110" then
+              alu_oper <= B"0010";
+            end if;
+        end if;
             state := 4;
-         when 4 => -- memory cycle,
+         
+        when 4 => -- memory cycle,
             if  opcode = B"100011" then  -- load instruction:
             null; --add later!  
                -- LMD <- DataMemory[ALU output] 
@@ -202,6 +200,10 @@ begin  -- behavior
       --For Load:  
       --   
       --  Regs[rd] <- LMD  
+
+      if  opcode = B"100011" then  -- load instruction:
+            null; --add later!  
+      end if
       -- 
       --For all instructions  except taken branch 
       -- 

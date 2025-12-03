@@ -32,26 +32,23 @@ Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 
 -- Loading package dlx_types
 -- Compiling entity mips
 -- Compiling architecture struct of mips
-** Error: (vcom-13) Recompile work.mips_decoder because work.dlx_types has changed.
-** Error (suppressible): C:/Users/joey/Documents/GitHub/comp-arch-lab4/lab4_mips_v7.vhd(62): (vcom-1195) Cannot find expanded name "work.mips_decoder".
-** Error: C:/Users/joey/Documents/GitHub/comp-arch-lab4/lab4_mips_v7.vhd(62): Unknown expanded name.
-** Error: (vcom-13) Recompile work.mips_controller because work.dlx_types has changed.
-** Error (suppressible): C:/Users/joey/Documents/GitHub/comp-arch-lab4/lab4_mips_v7.vhd(73): (vcom-1195) Cannot find expanded name "work.mips_controller".
-** Error: C:/Users/joey/Documents/GitHub/comp-arch-lab4/lab4_mips_v7.vhd(73): Unknown expanded name.
--- Loading entity index_mux
 -- Loading package bv_arithmetic
+-- Loading entity mips_decoder
+-- Loading entity mips_controller
+-- Loading entity index_mux
 -- Loading entity IM
 -- Loading entity DM
 -- Loading entity mips_register
 -- Loading entity add4
 -- Loading entity regfile
 -- Loading entity sign_extend
+** Error: C:/Users/joey/Documents/GitHub/comp-arch-lab4/lab4_mips_v7.vhd(179): (vcom-1484) Unknown formal identifier "signed".
 -- Loading entity mux
 -- Loading entity alu
 -- Loading entity mips_equal
 ** Note: C:/Users/joey/Documents/GitHub/comp-arch-lab4/lab4_mips_v7.vhd(283): VHDL Compiler exiting
 
-} {7.0 8.0 9.0 11.0 12.0 13.0} {}} C:/Users/joey/Documents/GitHub/comp-arch-lab4/sign_extend.vhd {1 {vcom -work work -2002 -explicit -stats=none C:/Users/joey/Documents/GitHub/comp-arch-lab4/sign_extend.vhd
+} {17.0 18.0} {}} C:/Users/joey/Documents/GitHub/comp-arch-lab4/sign_extend.vhd {1 {vcom -work work -2002 -explicit -stats=none C:/Users/joey/Documents/GitHub/comp-arch-lab4/sign_extend.vhd
 Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
 -- Loading package STANDARD
 -- Loading package dlx_types
