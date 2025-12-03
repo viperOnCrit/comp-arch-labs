@@ -4,12 +4,12 @@
 
 use work.dlx_types.all; 
 
-entity dlx_register is
+entity mips_register is
 	port(in_val: in dlx_word; clock: in bit; out_val: out
 		dlx_word);
-end entity dlx_register;
+end entity mips_register;
 
-architecture behavior of dlx_register is
+architecture behavior of mips_register is
 begin
 	registerProcess : process(in_val,clock) is
 	begin

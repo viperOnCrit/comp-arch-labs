@@ -1,18 +1,6 @@
--- dlx_datapath.vhd
 
-package dlx_types is
-  subtype dlx_word is bit_vector(31 downto 0); 
-  subtype half_word is bit_vector(15 downto 0); 
-  subtype byte is bit_vector(7 downto 0); 
 
-  subtype alu_operation_code is bit_vector(3 downto 0); 
-  subtype error_code is bit_vector(3 downto 0); 
-  subtype register_index is bit_vector(4 downto 0);
 
-  subtype opcode_type is bit_vector(5 downto 0);
-  subtype offset26 is bit_vector(25 downto 0);
-  subtype func_code is bit_vector(5 downto 0);
-end package dlx_types; 
 
 use work.dlx_types.all; 
 use work.bv_arithmetic.all;  
@@ -103,9 +91,9 @@ entity DM is
     clock: in bit); 
 end DM;
 
-architecture behaviour of DM is
+architecture behavior of DM is
 
-begin  -- behaviour
+begin  -- behavior
 
   DM_behav: process(address,clock) is
     type memtype is array (0 to 1024) of dlx_word;
@@ -128,7 +116,7 @@ begin  -- behaviour
 
   end process DM_behav; 
 
-end behaviour;
+end behavior;
 
 use work.dlx_types.all;
 use work.bv_arithmetic.all;
@@ -141,9 +129,9 @@ entity IM is
     clock: in bit); 
 end IM;
 
-architecture behaviour of IM is
+architecture behavior of IM is
 
-begin  -- behaviour
+begin  -- behavior
 
   IM_behav: process(address,clock) is
     type memtype is array (0 to 1024) of dlx_word;
@@ -164,7 +152,7 @@ begin  -- behaviour
     end if;
   end process IM_behav; 
 
-end behaviour;
+end behavior;
 
 
 
