@@ -28,30 +28,28 @@ end mips_decoder;
 architecture behavior of mips_decoder is
   begin
   mips_decode: process(instruction) is
-  variable opcodeTemp : opcode_type;
   begin
-        opcodeTemp := instruction(5 downto 0);
-        opcode <= opcodeTemp;
+        opcode <= instruction(31 downto 26);
         -- R type (opcode 000000)
-          if opcodeTemp = B"000000" then
-            regOp1 <= instruction(10 downto 6);
-            regOp2 <= instruction(15 downto 11);
-            regDest <= instruction(19 downto 15);
-            alu_func <= instruction(31 downto 25);
+          if opcode = B"000000" then
+            regOp1 <= instruction(25 downto 21);
+            regOp2 <= instruction(20 downto 16);
+            regDest <= instruction(15 downto 11);
+            alu_func <= instruction(10 downto 0);
           
         -- J type (Opcode 00001x)
-          elsif opcodeTemp(5 downto 1) = B"00001" then
-            immediate <= instruction(31 downto 6);
+          elsif opcode(5 downto 1) = B"00001" then
+            immediate <= instruction(25 downto 0);
 
         --Coprocessor instructions (opcode 0100xx)  not implementing
-          elsif opcodeTemp(5 downto 2) = B"0100" then
+          elsif opcode(5 downto 2) = B"0100" then
             --do nothing
       
         -- I type (all opcodes except 000000, 00001x, and 0100xx)
           else
-            regOp1 <= instruction(10 downto 6);
-            regOp2 <= instruction(15 downto 11);
-            immediate <= instruction(31 downto 16);
+            regOp1 <= instruction(25 downto 21);
+            regOp2 <= instruction(20 downto 16);
+            immediate <= instruction(15 downto 0);
 
 
         end if;
@@ -203,7 +201,7 @@ begin  -- behavior
 
       if  opcode = B"100011" then  -- load instruction:
             null; --add later!  
-      end if
+      end if;
       -- 
       --For all instructions  except taken branch 
       -- 
@@ -212,7 +210,7 @@ begin  -- behavior
       --For  taken branch   
       -- 
       --  PC <- ALU output
-            state := 1; 
+          state := 1; 
          when others => null;
        end case;
      else
