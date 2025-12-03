@@ -13,7 +13,7 @@ Eadd4
 Z0 w1762894593
 Z1 DPx4 work 13 bv_arithmetic 0 22 LZgoU72;<NkmOWPlz8?Of2
 Z2 DPx4 work 9 dlx_types 0 22 Eo_OklE4DDbl`WRV2CZ0c2
-!i122 214
+!i122 357
 Z3 dC:/Users/joey/Documents/GitHub/comp-arch-lab4
 Z4 8C:/Users/joey/Documents/GitHub/comp-arch-lab4/lab4_datapath_v6.vhd
 Z5 FC:/Users/joey/Documents/GitHub/comp-arch-lab4/lab4_datapath_v6.vhd
@@ -23,9 +23,9 @@ VHX:bZBbZ7h8g6M6=d;m9R2
 !s100 K>OEIgH<P>kgH[5[nCAal2
 Z6 OV;C;2020.1;71
 32
-Z7 !s110 1764720641
+Z7 !s110 1764773173
 !i10b 1
-Z8 !s108 1764720641.000000
+Z8 !s108 1764773173.000000
 Z9 !s90 -reportprogress|300|-work|work|-2002|-explicit|-stats=none|C:/Users/joey/Documents/GitHub/comp-arch-lab4/lab4_datapath_v6.vhd|
 Z10 !s107 C:/Users/joey/Documents/GitHub/comp-arch-lab4/lab4_datapath_v6.vhd|
 !i113 1
@@ -35,16 +35,16 @@ Abehavior
 R1
 R2
 DEx4 work 4 add4 0 22 C9N2388928j>6ObGeSMZm3
-!i122 209
+!i122 352
 l9
 L8 8
 VdKYIXWIZJT`dH0ZJYO_n?3
 !s100 DL[=P5n^[MFD>o<0_VoZ73
 R6
 32
-Z13 !s110 1764720640
+Z13 !s110 1764773172
 !i10b 1
-Z14 !s108 1764720640.000000
+Z14 !s108 1764773172.000000
 !s90 -reportprogress|300|-work|work|-2002|-explicit|-stats=none|C:/Users/joey/Documents/GitHub/comp-arch-lab4/add4.vhd|
 !s107 C:/Users/joey/Documents/GitHub/comp-arch-lab4/add4.vhd|
 !i113 1
@@ -57,7 +57,7 @@ Ealu
 Z15 w1764718843
 R1
 R2
-!i122 219
+!i122 362
 R3
 Z16 8C:/Users/joey/Documents/GitHub/comp-arch-lab4/alu.vhd
 Z17 FC:/Users/joey/Documents/GitHub/comp-arch-lab4/alu.vhd
@@ -78,12 +78,12 @@ R12
 Abehavior
 R1
 R2
-Z20 DEx4 work 3 alu 0 22 c;kcKQ6EGK54nXY^L]I6]0
-!i122 219
+DEx4 work 3 alu 0 22 c;kcKQ6EGK54nXY^L]I6]0
+!i122 362
 l17
-Z21 L15 49
-Z22 V6OW@alQU9SSD3UfNPiZkl3
-Z23 !s100 L;iD>3KfdnJLA@KPfLB`O2
+L15 49
+V6OW@alQU9SSD3UfNPiZkl3
+!s100 L;iD>3KfdnJLA@KPfLB`O2
 R6
 32
 R7
@@ -95,7 +95,7 @@ R19
 R11
 R12
 Pbv_arithmetic
-!i122 210
+!i122 353
 R0
 R3
 8C:/Users/joey/Documents/GitHub/comp-arch-lab4/bva.vhd
@@ -117,7 +117,7 @@ R11
 R12
 Bbody
 R1
-!i122 211
+!i122 354
 8C:/Users/joey/Documents/GitHub/comp-arch-lab4/bva-b.vhd
 FC:/Users/joey/Documents/GitHub/comp-arch-lab4/bva-b.vhd
 l0
@@ -135,12 +135,12 @@ R14
 R11
 R12
 Edlx_register
-Z24 w1763414046
+Z20 w1763414046
 R2
-!i122 211
+!i122 354
 R3
-Z25 8C:/Users/joey/Documents/GitHub/comp-arch-lab4/dlx_register.vhd
-Z26 FC:/Users/joey/Documents/GitHub/comp-arch-lab4/dlx_register.vhd
+Z21 8C:/Users/joey/Documents/GitHub/comp-arch-lab4/dlx_register.vhd
+Z22 FC:/Users/joey/Documents/GitHub/comp-arch-lab4/dlx_register.vhd
 l0
 L7 1
 V7GY4[KmTU9Z=5DT_H<]WD0
@@ -150,15 +150,15 @@ R6
 R13
 !i10b 1
 R14
-Z27 !s90 -reportprogress|300|-work|work|-2002|-explicit|-stats=none|C:/Users/joey/Documents/GitHub/comp-arch-lab4/dlx_register.vhd|
-Z28 !s107 C:/Users/joey/Documents/GitHub/comp-arch-lab4/dlx_register.vhd|
+Z23 !s90 -reportprogress|300|-work|work|-2002|-explicit|-stats=none|C:/Users/joey/Documents/GitHub/comp-arch-lab4/dlx_register.vhd|
+Z24 !s107 C:/Users/joey/Documents/GitHub/comp-arch-lab4/dlx_register.vhd|
 !i113 1
 R11
 R12
 Abehavior
 R2
 DEx4 work 12 dlx_register 0 22 7GY4[KmTU9Z=5DT_H<]WD0
-!i122 211
+!i122 354
 l13
 L12 9
 VMQj<fUU;7M>LAoWbMl@h81
@@ -168,13 +168,13 @@ R6
 R13
 !i10b 1
 R14
-R27
-R28
+R23
+R24
 !i113 1
 R11
 R12
 Pdlx_types
-!i122 214
+!i122 357
 R0
 R3
 R4
@@ -197,7 +197,7 @@ Edm
 R0
 R1
 R2
-!i122 214
+!i122 357
 R3
 R4
 R5
@@ -219,7 +219,7 @@ Abehaviour
 R1
 R2
 DEx4 work 2 dm 0 22 c155LNz3GS`fOkhXN81^Y1
-!i122 214
+!i122 357
 l108
 L106 26
 V6JAGmjBeZOP@KD7?K1J3o2
@@ -238,7 +238,7 @@ Eim
 R0
 R1
 R2
-!i122 214
+!i122 357
 R3
 R4
 R5
@@ -260,7 +260,7 @@ Abehaviour
 R1
 R2
 DEx4 work 2 im 0 22 lST]U5H5T[cRV@8]doe1_3
-!i122 214
+!i122 357
 l146
 L144 24
 VV;2BD5U6cDgU=0@z`bQc73
@@ -278,7 +278,7 @@ R12
 Eindex_mux
 R0
 R2
-!i122 214
+!i122 357
 R3
 R4
 R5
@@ -299,7 +299,7 @@ R12
 Emips
 R0
 R2
-!i122 215
+!i122 364
 R3
 8C:/Users/joey/Documents/GitHub/comp-arch-lab4/lab4_mips_v7.vhd
 FC:/Users/joey/Documents/GitHub/comp-arch-lab4/lab4_mips_v7.vhd
@@ -309,9 +309,9 @@ V[ez2n5WSeMWDNCCY]hb1;1
 !s100 Da3GOZmU3:ANdmPZ>GL3G3
 R6
 32
-R7
+!s110 1764773223
 !i10b 1
-R8
+!s108 1764773223.000000
 !s90 -reportprogress|300|-work|work|-2002|-explicit|-stats=none|C:/Users/joey/Documents/GitHub/comp-arch-lab4/lab4_mips_v7.vhd|
 !s107 C:/Users/joey/Documents/GitHub/comp-arch-lab4/lab4_mips_v7.vhd|
 !i113 1
@@ -320,7 +320,7 @@ R12
 Emips_bit_register
 R0
 R2
-!i122 214
+!i122 357
 R3
 R4
 R5
@@ -339,92 +339,91 @@ R10
 R11
 R12
 Emips_controller
-Z29 w1764720634
-Z30 DPx4 work 9 dlx_types 0 22 ]OMfHeHXNQZHbGToETz@]2
+Z25 w1764773166
+R2
 R1
-!i122 213
+!i122 363
 R3
-Z31 8C:/Users/joey/Documents/GitHub/comp-arch-lab4/lab4_control_v5.vhd
-Z32 FC:/Users/joey/Documents/GitHub/comp-arch-lab4/lab4_control_v5.vhd
+Z26 8C:/Users/joey/Documents/GitHub/comp-arch-lab4/lab4_control_v5.vhd
+Z27 FC:/Users/joey/Documents/GitHub/comp-arch-lab4/lab4_control_v5.vhd
 l0
 L72 1
 Vn?K;J?H1DX3DPb?5cI:kl0
 !s100 gSK0n3O@SnNaam`H<`V<i3
 R6
 32
-R7
+Z28 !s110 1764773214
 !i10b 1
-R8
-Z33 !s90 -reportprogress|300|-work|work|-2002|-explicit|-stats=none|C:/Users/joey/Documents/GitHub/comp-arch-lab4/lab4_control_v5.vhd|
-Z34 !s107 C:/Users/joey/Documents/GitHub/comp-arch-lab4/lab4_control_v5.vhd|
+Z29 !s108 1764773214.000000
+Z30 !s90 -reportprogress|300|-work|work|-2002|-explicit|-stats=none|C:/Users/joey/Documents/GitHub/comp-arch-lab4/lab4_control_v5.vhd|
+Z31 !s107 C:/Users/joey/Documents/GitHub/comp-arch-lab4/lab4_control_v5.vhd|
 !i113 1
 R11
 R12
 Abehavior
-R30
+R2
 R1
-DEx4 work 15 mips_controller 0 22 ehHUel2i]HEQEA>RSXT802
-!i122 9
-l70
-L68 36
-V]?4:8TA;8eN`C<lQYRlj?0
-!s100 cIVDWVGkoemf>[4:9AL[G1
+DEx4 work 15 mips_controller 0 22 n?K;J?H1DX3DPb?5cI:kl0
+!i122 363
+l104
+L102 143
+VQ:GX50:ObJJ@o1OOz]3Kn2
+!s100 5FOJkBb>Y]R_mMOY]Vf:_2
 R6
 32
-!s110 1763414426
+R28
 !i10b 1
-!s108 1763414426.000000
-R33
-R34
+R29
+R30
+R31
 !i113 1
 R11
 R12
-w1764719431
 Emips_decoder
-R29
-R30
+R25
+R2
 R1
-!i122 213
+!i122 363
 R3
-R31
-R32
+R26
+R27
 l0
 L17 1
 V`i8FPBEaFejmY:E@i4GPn0
 !s100 MT6D1n9>dL8>^EdNfz2bA3
 R6
 32
-R7
+R28
 !i10b 1
-R8
-R33
-R34
+R29
+R30
+R31
 !i113 1
 R11
 R12
 Abehavior
-R30
+R2
 R1
 DEx4 work 12 mips_decoder 0 22 `i8FPBEaFejmY:E@i4GPn0
-!i122 213
+!i122 363
 l29
 L28 34
-Vl4XdCf9:1MIc@:HlW?aK>1
-!s100 =<=eb@381@NXPl_L:[W9H3
+VPOgmQi@Q0B9VL=[?>9cA<0
+!s100 b^6kXiZ1UaZXKlIl:JKDC1
 R6
 32
-R7
+R28
 !i10b 1
-R8
-R33
-R34
+R29
+R30
+R31
 !i113 1
 R11
 R12
 Emips_equal
 R0
 R2
-!i122 214
+!i122 357
 R3
 R4
 R5
@@ -445,7 +444,7 @@ R12
 Emips_register
 R0
 R2
-!i122 214
+!i122 357
 R3
 R4
 R5
@@ -464,12 +463,12 @@ R10
 R11
 R12
 Emux
-Z35 w1764632771
+Z32 w1764632771
 R2
-!i122 216
+!i122 359
 R3
-Z36 8C:/Users/joey/Documents/GitHub/comp-arch-lab4/mux.vhd
-Z37 FC:/Users/joey/Documents/GitHub/comp-arch-lab4/mux.vhd
+Z33 8C:/Users/joey/Documents/GitHub/comp-arch-lab4/mux.vhd
+Z34 FC:/Users/joey/Documents/GitHub/comp-arch-lab4/mux.vhd
 l0
 L3 1
 VDzBRmkMA^79>k8NW9zjoA1
@@ -479,15 +478,15 @@ R6
 R7
 !i10b 1
 R8
-Z38 !s90 -reportprogress|300|-work|work|-2002|-explicit|-stats=none|C:/Users/joey/Documents/GitHub/comp-arch-lab4/mux.vhd|
-Z39 !s107 C:/Users/joey/Documents/GitHub/comp-arch-lab4/mux.vhd|
+Z35 !s90 -reportprogress|300|-work|work|-2002|-explicit|-stats=none|C:/Users/joey/Documents/GitHub/comp-arch-lab4/mux.vhd|
+Z36 !s107 C:/Users/joey/Documents/GitHub/comp-arch-lab4/mux.vhd|
 !i113 1
 R11
 R12
 Abehavior
 R2
 DEx4 work 3 mux 0 22 DzBRmkMA^79>k8NW9zjoA1
-!i122 216
+!i122 359
 l9
 L8 11
 VDR?lznjC0Mk>9ME8JU=hZ0
@@ -497,19 +496,19 @@ R6
 R7
 !i10b 1
 R8
-R38
-R39
+R35
+R36
 !i113 1
 R11
 R12
 Eregfile
-Z40 w1764632769
+Z37 w1764632769
 R1
 R2
-!i122 217
+!i122 360
 R3
-Z41 8C:/Users/joey/Documents/GitHub/comp-arch-lab4/register file.vhd
-Z42 FC:/Users/joey/Documents/GitHub/comp-arch-lab4/register file.vhd
+Z38 8C:/Users/joey/Documents/GitHub/comp-arch-lab4/register file.vhd
+Z39 FC:/Users/joey/Documents/GitHub/comp-arch-lab4/register file.vhd
 l0
 L4 1
 VcHRn>7^YBFRlzDZ1h6S=A0
@@ -519,8 +518,8 @@ R6
 R7
 !i10b 1
 R8
-Z43 !s90 -reportprogress|300|-work|work|-2002|-explicit|-stats=none|C:/Users/joey/Documents/GitHub/comp-arch-lab4/register file.vhd|
-Z44 !s107 C:/Users/joey/Documents/GitHub/comp-arch-lab4/register file.vhd|
+Z40 !s90 -reportprogress|300|-work|work|-2002|-explicit|-stats=none|C:/Users/joey/Documents/GitHub/comp-arch-lab4/register file.vhd|
+Z41 !s107 C:/Users/joey/Documents/GitHub/comp-arch-lab4/register file.vhd|
 !i113 1
 R11
 R12
@@ -528,7 +527,7 @@ Abehavior
 R1
 R2
 DEx4 work 7 regfile 0 22 cHRn>7^YBFRlzDZ1h6S=A0
-!i122 217
+!i122 360
 l13
 L12 16
 VNCBYE5mUDd7hcRil4SM@l3
@@ -538,19 +537,19 @@ R6
 R7
 !i10b 1
 R8
-R43
-R44
+R40
+R41
 !i113 1
 R11
 R12
 Esign_extend
-Z45 w1764632768
+Z42 w1764632768
 R1
 R2
-!i122 218
+!i122 361
 R3
-Z46 8C:/Users/joey/Documents/GitHub/comp-arch-lab4/sign_extend.vhd
-Z47 FC:/Users/joey/Documents/GitHub/comp-arch-lab4/sign_extend.vhd
+Z43 8C:/Users/joey/Documents/GitHub/comp-arch-lab4/sign_extend.vhd
+Z44 FC:/Users/joey/Documents/GitHub/comp-arch-lab4/sign_extend.vhd
 l0
 L4 1
 Vfg9:<iKaf9TgLYC4BAP9G3
@@ -560,8 +559,8 @@ R6
 R7
 !i10b 1
 R8
-Z48 !s90 -reportprogress|300|-work|work|-2002|-explicit|-stats=none|C:/Users/joey/Documents/GitHub/comp-arch-lab4/sign_extend.vhd|
-Z49 !s107 C:/Users/joey/Documents/GitHub/comp-arch-lab4/sign_extend.vhd|
+Z45 !s90 -reportprogress|300|-work|work|-2002|-explicit|-stats=none|C:/Users/joey/Documents/GitHub/comp-arch-lab4/sign_extend.vhd|
+Z46 !s107 C:/Users/joey/Documents/GitHub/comp-arch-lab4/sign_extend.vhd|
 !i113 1
 R11
 R12
@@ -569,7 +568,7 @@ Abehavior
 R1
 R2
 DEx4 work 11 sign_extend 0 22 fg9:<iKaf9TgLYC4BAP9G3
-!i122 218
+!i122 361
 l9
 L8 7
 V]DAd<AbkYGVoFoQ_7Hz:Z2
@@ -579,8 +578,8 @@ R6
 R7
 !i10b 1
 R8
-R48
-R49
+R45
+R46
 !i113 1
 R11
 R12

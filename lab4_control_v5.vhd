@@ -27,7 +27,7 @@ end mips_decoder;
 
 architecture behavior of mips_decoder is
   begin
-  mips_decode : process(instruction) is
+  mips_decode: process(instruction) is
   variable opcodeTemp : opcode_type;
   begin
         opcodeTemp := instruction(5 downto 0);
@@ -109,9 +109,7 @@ begin  -- behavior
      variable state: state_type := 1;
    -- current instruction register (process-local)
    variable current_instruction: dlx_word := (others => '0');
-   variable alu_func_trans : alu_operation_code; -- the translated alu function code
   variable alu_output : dlx_word; -- output from the alu
-  variable memInstr : boolean;   --if the current instuction is a memory instruction
   begin                                
      if clock'event and clock = '1' then
        case state is 
@@ -132,7 +130,6 @@ begin  -- behavior
 
             state := 3; 
          when 3 => -- execute cycle, use alu to do the operation
-            memInstr := false;
             -- R type (opcode 000000)
               if opcode = B"000000" then
                 -- set alu_signed based on last bit of alu_oper
@@ -143,18 +140,18 @@ begin  -- behavior
                     alu_oper <= B"0000";
 
                 --SUB, SUBU
-                  if alu_func(4 downto 0) = B"10001" then
+                  elsif alu_func(4 downto 0) = B"10001" then
                     alu_oper <= B"0001";
 
                 --MULT, MULTU
                   elsif alu_func(4 downto 0) = B"01100" then
                     alu_oper <= B"0100";
                   
-                --SLT, SLTU set less than
-                elsif alu_func(4 downto 0) = B"10101" then
-                    alu_oper <= B"1011";
-                
-                --AND
+                  --SLT, SLTU set less than
+                  elsif alu_func(4 downto 0) = B"10101" then
+                      alu_oper <= B"1011";
+                  
+                  --AND
                   elsif alu_func = B"100100" then
                     alu_oper <= B"0010";
                     
@@ -163,18 +160,18 @@ begin  -- behavior
                     alu_oper <= B"0011";
                   end if;
             --J type (Opcode 00001x)                    not implementing
-              elsif opcodeTemp(5 downto 1) = B"00001" then
+              elsif opcode(5 downto 1) = B"00001" then
                   -- J-type not implemented: do nothing in execute cycle
                   null;
             --Coprocessor instructions (opcode 0100xx)  not implementing
-              elsif opcodeTemp(5 downto 2) = B"0100" then
+              elsif opcode(5 downto 2) = B"0100" then
                 --do nothing
                 null;
             -- I type (all opcodes except 000000, 00001x, and 0100xx)
-              else then
+              else
                 --ADDI
                 if opcode(4 downto 0) = B"10000" then
-                    alu_func <= B"0000";
+                    alu_oper <= B"0000";
                   if opcode(5) = '1' then
                     alu_signed <= '1';
                   else
@@ -183,27 +180,19 @@ begin  -- behavior
 
                 --ANDI                    
                 elsif opcode = B"00110" then
-                  alu_func <= B"0010";
-                
-                -- LW, SW
-                else
-                  memInstr := true; --we don't do anything for this cycle, use usefull for the next
-                
-                end if;
+                  alu_oper <= B"0010";
 
+                end if;
             end if;
-            if not memInstr then
-              
             state := 4;
          when 4 => -- memory cycle,
-         if memInstr then
             if  opcode = B"100011" then  -- load instruction:
             null; --add later!  
                -- LMD <- DataMemory[ALU output] 
             elsif opcode = B"101011" then  -- store instruction:
               null; -- add later!
                 -- DataMemory[ALU output] <- B 
-         end if; 
+            end if;
             state := 5; 
          when 5 =>  -- write-back cycle
       --For ALU operations (reg-reg or reg-imm):  
@@ -227,26 +216,25 @@ begin  -- behavior
      else
        if clock'event and clock = '0' then 
 
-        aluA_mux: <='0';
-        aluB_mux: <='0';
-        alu_oper: <='0';
-        alu_signed: <='0';
-        write_mux: <='0';
-        ir_clock: <='0';
-        IM_clock: <='0';
-        pc_clock: <='0';
-        npc_clock: <='0';
-        imm_clock: <='0';
-        alu_out_clock: <='0';
-        lmd_clock: <='0';
-        regA_clock,regB_clock: <='0';
-        DM_clock: <='0';
-        DM_readnotwrite: <='0';
-        reg_clock: <='0';
-        reg_readnotwrite: <='0';
-        regA_index_mux: <='0';
-        equal_out:<='0';
-        cond_out:<='0';
+        aluA_mux <= '0';
+        aluB_mux <= '0';
+        alu_signed <= '0';
+        write_mux <= '0';
+        ir_clock <= '0';
+        IM_clock <= '0';
+        pc_clock <= '0';
+        npc_clock <= '0';
+        imm_clock <= '0';
+        alu_out_clock <= '0';
+        lmd_clock <= '0';
+        regA_clock <= '0';
+        regB_clock <= '0';
+        DM_clock <= '0';
+        DM_readnotwrite <= '0';
+        reg_clock <= '0';
+        reg_readnotwrite <= '0';
+        regA_index_mux <= '0';
+        cond_out <= '0';
 		-- code to reset all the signals at the end of a cyle goes here
        end if;
        
