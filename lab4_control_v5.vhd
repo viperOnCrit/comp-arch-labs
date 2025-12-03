@@ -26,31 +26,32 @@ entity mips_decoder is
 end mips_decoder;
 
 architecture behavior of mips_decoder is
+  begin
   mips_decode : process(instruction) is
   variable opcodeTemp : opcode_type;
   begin
         opcodeTemp := instruction(5 downto 0);
-        opcode <= opcodeTemp
+        opcode <= opcodeTemp;
         -- R type (opcode 000000)
-          if opcodeTemp == B"000000" then
+          if opcodeTemp = B"000000" then
             regOp1 <= instruction(10 downto 6);
             regOp2 <= instruction(15 downto 11);
             regDest <= instruction(19 downto 15);
-            alu_func <= (31 downto 25);
+            alu_func <= instruction(31 downto 25);
           
         -- J type (Opcode 00001x)
-          elsif opcodeTemp(5 downto 1) == B"00001" then
-            immediate <= (31 downto 6);
+          elsif opcodeTemp(5 downto 1) = B"00001" then
+            immediate <= instruction(31 downto 6);
 
         --Coprocessor instructions (opcode 0100xx)  not implementing
-          elsif opcodeTemp(5 downto 2) == B"0100" then
+          elsif opcodeTemp(5 downto 2) = B"0100" then
             --do nothing
       
         -- I type (all opcodes except 000000, 00001x, and 0100xx)
-          else then
+          else
             regOp1 <= instruction(10 downto 6);
             regOp2 <= instruction(15 downto 11);
-            immediate <= (31 downto 16);
+            immediate <= instruction(31 downto 16);
 
 
         end if;
@@ -133,46 +134,46 @@ begin  -- behavior
          when 3 => -- execute cycle, use alu to do the operation
             memInstr := false;
             -- R type (opcode 000000)
-              if opcode == B"000000" then
+              if opcode = B"000000" then
                 -- set alu_signed based on last bit of alu_oper
                 alu_signed <= alu_func(5);
 
                 --ADD, ADDU
-                  if alu_func(4 downto 0) == B"10000" then
+                  if alu_func(4 downto 0) = B"10000" then
                     alu_oper <= B"0000";
 
                 --SUB, SUBU
-                  if alu_func(4 downto 0) == B"10001" then
+                  if alu_func(4 downto 0) = B"10001" then
                     alu_oper <= B"0001";
 
                 --MULT, MULTU
-                  elsif alu_func(4 downto 0) == B"01100" then
+                  elsif alu_func(4 downto 0) = B"01100" then
                     alu_oper <= B"0100";
                   
                 --SLT, SLTU set less than
-                elsif alu_func(4 downto 0) == B"10101" then
+                elsif alu_func(4 downto 0) = B"10101" then
                     alu_oper <= B"1011";
                 
                 --AND
-                  elsif alu_func == B"100100" then
+                  elsif alu_func = B"100100" then
                     alu_oper <= B"0010";
                     
                 --OR
-                  elsif alu_func == B"100101" then
+                  elsif alu_func = B"100101" then
                     alu_oper <= B"0011";
-                end if;
-
+                  end if;
             --J type (Opcode 00001x)                    not implementing
-              elsif opcodeTemp(5 downto 1) == B"00001" then
-
+              elsif opcodeTemp(5 downto 1) = B"00001" then
+                  -- J-type not implemented: do nothing in execute cycle
+                  null;
             --Coprocessor instructions (opcode 0100xx)  not implementing
-              elsif opcodeTemp(5 downto 2) == B"0100" then
+              elsif opcodeTemp(5 downto 2) = B"0100" then
                 --do nothing
-
+                null;
             -- I type (all opcodes except 000000, 00001x, and 0100xx)
               else then
                 --ADDI
-                if opcode(4 downto 0) == B"10000" then
+                if opcode(4 downto 0) = B"10000" then
                     alu_func <= B"0000";
                   if opcode(5) = '1' then
                     alu_signed <= '1';
@@ -181,7 +182,7 @@ begin  -- behavior
                   end if;
 
                 --ANDI                    
-                elsif opcode == B"00110" then
+                elsif opcode = B"00110" then
                   alu_func <= B"0010";
                 
                 -- LW, SW
@@ -196,9 +197,11 @@ begin  -- behavior
             state := 4;
          when 4 => -- memory cycle,
          if memInstr then
-            if  opcode = B"100011" then  -- load instruction:  
+            if  opcode = B"100011" then  -- load instruction:
+            null; --add later!  
                -- LMD <- DataMemory[ALU output] 
             elsif opcode = B"101011" then  -- store instruction:
+              null; -- add later!
                 -- DataMemory[ALU output] <- B 
          end if; 
             state := 5; 

@@ -49,9 +49,10 @@ begin  -- behavior
 		else
 			errorval := B"0000";
 		end if;
-		when B"1011" then				--slt
-			result_val := bv_lt(operand1,operand2);
-			errorval := B"0000";
+		-- when B"1011" =>				--slt
+		-- 	resultval := bv_lt(operand1,operand2);
+
+		-- 	errorval := B"0000";
        when others =>
          errorval := B"0000";
          resultval := B"00000000000000000000000000000000"; 
