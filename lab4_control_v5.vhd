@@ -48,7 +48,7 @@ architecture behavior of mips_decoder is
         -- I type (all opcodes except 000000, 00001x, and 0100xx)
           else
             regOp1 <= instruction(25 downto 21);
-            regOp2 <= instruction(20 downto 16);
+            regDest <= instruction(20 downto 16);
             immediate <= instruction(15 downto 0);
 
 
@@ -133,9 +133,11 @@ begin  -- behavior
           else
             alu_signed <= '0' after 5 ns;
           end if;
-          aluA_mux <= '1' after 5 ns;
+          
           -- R type (opcode 000000)
             if opcode = B"000000" then
+              aluA_mux <= '0' after 5 ns;
+              aluB_mux <= '1' after 5 ns;
               -- set alu_signed based on last bit of alu_oper
               alu_signed <= alu_func(5) after 5 ns;
           --ADD, ADDU
@@ -153,7 +155,6 @@ begin  -- behavior
           --SLT, SLTU set less than
             elsif alu_func(5 downto 1) = B"10101" then
                 alu_oper <= B"1011" after 5 ns;
-              
           --AND
             elsif alu_func(5 downto 0) = B"100100" then
               alu_oper <= B"0010" after 5 ns;
@@ -172,9 +173,10 @@ begin  -- behavior
             null;
            -- I type (all opcodes except 000000, 00001x, and 0100xx)
             else
-              aluB_mux <= '1' after 5 ns;
+              aluA_mux <= '0' after 5 ns;
+              aluB_mux <= '0' after 5 ns;
             --ADDI
-              if opcode(5 downto 1) = B"10000" or  then
+              if opcode(5 downto 1) = B"10000" then
                 alu_oper <= B"0000" after 5 ns;
             --ANDI                    
               elsif opcode = B"001100" then
@@ -195,24 +197,30 @@ begin  -- behavior
           if  opcode = B"100011" then  -- load instruction:
             DM_readnotwrite <= '1' after 5 ns;
             DM_clock <= '1' after 5 ns;
+            lmd_clock <= '1' after 25 ns;
 
           elsif opcode = B"101011" then  -- store instruction:
             DM_readnotwrite <= '0' after 5 ns;
             DM_clock <= '1' after 5 ns;
+            lmd_clock <= '1' after 25 ns;
             end if;
           state := 5; 
         when 5 =>  -- write-back cycle
           --For ALU operations (reg-reg or reg-imm):  
           if (opcode = B"000000" and
             alu_func(5 downto 1) = B"00100") or opcode(5 downto 1) = B"00100" then
-            --  Regs[rd] <- ALU output  
-
-            --  Registers[rd] <- ALU output
+            write_mux <= '0' after 5 ns; -- set write_mux to 1 to write ALU output to reg
+            reg_readnotwrite <= '0' after 5 ns; -- enable write to register file
           end if;
           --For Load:
           if opcode = B"100011" then
-            --  Regs[rd] <- LMD  
+            write_mux <= '1' after 5 ns; -- set write_mux to 0 to write LMD to reg
+            reg_readnotwrite <= '0' after 5 ns; -- enable write to register file
           end if;
+          regA_index_mux <= '1' after 5 ns; -- select rt as destination register
+          reg_clock <= '1' after 5 ns; -- enable register file clock
+          pc_clock <= '1' after 5 ns; --incremenet PC
+          cond_out <= '1' after 5 ns;
 
       --For all instructions  except taken branch 
       -- 
