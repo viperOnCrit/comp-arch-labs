@@ -106,4 +106,14 @@ Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 
 -- Loading package STANDARD
 -- Compiling package bv_arithmetic
 
+} {} {}} C:/Users/zoome/Documents/GitHub/comp-arch-lab4/lab4_control_v5.vhd {1 {vcom -work work -2002 -explicit -stats=none C:/Users/zoome/Documents/GitHub/comp-arch-lab4/lab4_control_v5.vhd
+Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+-- Loading package STANDARD
+-- Loading package bv_arithmetic
+-- Loading package dlx_types
+-- Compiling entity mips_decoder
+-- Compiling architecture behavior of mips_decoder
+-- Compiling entity mips_controller
+-- Compiling architecture behavior of mips_controller
+
 } {} {}}

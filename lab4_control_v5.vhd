@@ -179,7 +179,7 @@ begin  -- behavior
               alu_oper <= B"0010";
             end if;
         end if;
-            state := 4;
+        state := 4;
          
         when 4 => -- memory cycle,
             if  opcode = B"100011" then  -- load instruction:
@@ -191,13 +191,22 @@ begin  -- behavior
             end if;
             state := 5; 
          when 5 =>  -- write-back cycle
+
       --For ALU operations (reg-reg or reg-imm):  
+      if (opcode = B"000000" and
+         alu_func(5 downto 1) = B"00100") or opcode(5 downto 1) = B"00100" then
+        --  Regs[rd] <- ALU output  
+
+        --  Registers[rd] <- ALU output
+      end if;
  
-      --  Registers[rd] <- ALU output 
-      -- 
-      --For Load:  
+
+      --For Load:
+      if opcode = B"100011" then
+        --  Regs[rd] <- LMD  
+      end if;
       --   
-      --  Regs[rd] <- LMD  
+      
 
       if  opcode = B"100011" then  -- load instruction:
             null; --add later!  
