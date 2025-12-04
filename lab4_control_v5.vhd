@@ -112,10 +112,10 @@ begin  -- behavior
      if clock'event and clock = '1' then
        case state is 
          when 1 => --fetch cycle, use IM to get instruction (op code is bit 0-6)
-		-- your code to set control signals for cycle 1 goes here
-        IM_clock <= '1' after  5 ns;
-        npc_clock <= '1' after  5 ns;
-        IR_clock <= '1' after  5 ns;
+		        -- your code to set control signals for cycle 1 goes here
+            IM_clock <= '1' after  5 ns;
+            npc_clock <= '1' after  5 ns;
+            IR_clock <= '1' after  5 ns;
             state := 2;       
          when 2 => -- decode cycle, decode instruction and read from dlx_register
           
@@ -130,13 +130,13 @@ begin  -- behavior
          when 3 => -- execute cycle, use alu to do the operation
           if opcode(5) = '1' then --checking for signed or unsigned
               alu_signed <= '1';
-            else
-              alu_signed <= '0';
-            end if;
-        -- R type (opcode 000000)
-          if opcode = B"000000" then
-            -- set alu_signed based on last bit of alu_oper
-            alu_signed <= alu_func(5);
+          else
+            alu_signed <= '0';
+          end if;
+          -- R type (opcode 000000)
+            if opcode = B"000000" then
+              -- set alu_signed based on last bit of alu_oper
+              alu_signed <= alu_func(5);
           --ADD, ADDU
             if alu_func(5 downto 1) = B"10000" then
               alu_oper <= B"0000";
@@ -160,58 +160,48 @@ begin  -- behavior
           --OR
             elsif alu_func(5 downto 0) = B"100101" then
               alu_oper <= B"0011";
-          end if;
-        --J type (Opcode 00001x)                    not implementing
-          elsif opcode(5 downto 1) = B"00001" then
+            end if;
+          --J type (Opcode 00001x)                    not implementing
+            elsif opcode(5 downto 1) = B"00001" then
               -- J-type not implemented: do nothing in execute cycle
             null;
-        --Coprocessor instructions (opcode 0100xx)  not implementing
-          elsif opcode(5 downto 2) = B"0100" then
+          --Coprocessor instructions (opcode 0100xx)  not implementing
+            elsif opcode(5 downto 2) = B"0100" then
               --do nothing
             null;
-        -- I type (all opcodes except 000000, 00001x, and 0100xx)
-          else
+           -- I type (all opcodes except 000000, 00001x, and 0100xx)
+            else
             --ADDI
-            if opcode(5 downto 1) = B"10000" then
+              if opcode(5 downto 1) = B"10000" then
                 alu_oper <= B"0000";
             --ANDI                    
-            elsif opcode = B"001100" then
-              alu_oper <= B"0010";
+              elsif opcode = B"001100" then
+                alu_oper <= B"0010";
+              end if;
             end if;
-        end if;
         state := 4;
-         
         when 4 => -- memory cycle,
-            if  opcode = B"100011" then  -- load instruction:
+          if  opcode = B"100011" then  -- load instruction:
             null; --add later!  
                -- LMD <- DataMemory[ALU output] 
-            elsif opcode = B"101011" then  -- store instruction:
-              null; -- add later!
+          elsif opcode = B"101011" then  -- store instruction:
+            null; -- add later!
                 -- DataMemory[ALU output] <- B 
             end if;
-            state := 5; 
-         when 5 =>  -- write-back cycle
+          state := 5; 
+        when 5 =>  -- write-back cycle
+          --For ALU operations (reg-reg or reg-imm):  
+          if (opcode = B"000000" and
+            alu_func(5 downto 1) = B"00100") or opcode(5 downto 1) = B"00100" then
+            --  Regs[rd] <- ALU output  
 
-      --For ALU operations (reg-reg or reg-imm):  
-      if (opcode = B"000000" and
-         alu_func(5 downto 1) = B"00100") or opcode(5 downto 1) = B"00100" then
-        --  Regs[rd] <- ALU output  
+            --  Registers[rd] <- ALU output
+          end if;
+          --For Load:
+          if opcode = B"100011" then
+            --  Regs[rd] <- LMD  
+          end if;
 
-        --  Registers[rd] <- ALU output
-      end if;
- 
-
-      --For Load:
-      if opcode = B"100011" then
-        --  Regs[rd] <- LMD  
-      end if;
-      --   
-      
-
-      if  opcode = B"100011" then  -- load instruction:
-            null; --add later!  
-      end if;
-      -- 
       --For all instructions  except taken branch 
       -- 
       --  PC  <- NPC 
@@ -244,7 +234,6 @@ begin  -- behavior
         reg_readnotwrite <= '0';
         regA_index_mux <= '0';
         cond_out <= '0';
-		-- code to reset all the signals at the end of a cyle goes here
        end if;
        
      end if;

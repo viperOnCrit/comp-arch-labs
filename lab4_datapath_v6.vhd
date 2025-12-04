@@ -1,7 +1,3 @@
-
-
-
-
 use work.dlx_types.all; 
 use work.bv_arithmetic.all;  
 
