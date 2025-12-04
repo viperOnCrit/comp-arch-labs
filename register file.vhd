@@ -1,13 +1,6 @@
 use work.dlx_types.all;
 use work.bv_arithmetic.all;
 
-entity regfile is
-port (read_notwrite,clock : in bit;
-		regA,regB: in register_index;
-	data_in: in dlx_word;
-	dataA_out,dataB_out: out dlx_word
-);
-end entity regfile;
 
 architecture behavior of regfile is
 begin

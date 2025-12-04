@@ -6,11 +6,6 @@
 use work.dlx_types.all; 
 use work.bv_arithmetic.all;  
 
-entity alu is 
-     port(operand1, operand2: in dlx_word; operation: in alu_operation_code;
-          signed: in bit; 
-          result: out dlx_word; error: out error_code); 
-end  entity alu;
 
 architecture behavior of alu is
 

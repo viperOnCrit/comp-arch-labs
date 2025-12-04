@@ -1,9 +1,5 @@
 use work.dlx_types.all; 
 
-entity mux is
-	port (input_0,input_1 : in dlx_word; which: in bit;
-		output: out dlx_word);
-end entity mux;
 
 architecture behavior of mux is
 begin
