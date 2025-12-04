@@ -129,37 +129,38 @@ begin  -- behavior
             state := 3; 
          when 3 => -- execute cycle, use alu to do the operation
           if opcode(5) = '1' then --checking for signed or unsigned
-              alu_signed <= '1';
+              alu_signed <= '1' after 5 ns;
           else
-            alu_signed <= '0';
+            alu_signed <= '0' after 5 ns;
           end if;
+          aluA_mux <= '1' after 5 ns;
           -- R type (opcode 000000)
             if opcode = B"000000" then
               -- set alu_signed based on last bit of alu_oper
-              alu_signed <= alu_func(5);
+              alu_signed <= alu_func(5) after 5 ns;
           --ADD, ADDU
             if alu_func(5 downto 1) = B"10000" then
-              alu_oper <= B"0000";
+              alu_oper <= B"0000" after 5 ns;
 
           --SUB, SUBU
             elsif alu_func(5 downto 1) = B"10001" then
-              alu_oper <= B"0001";
+              alu_oper <= B"0001" after 5 ns;
 
           --MULT, MULTU
             elsif alu_func(5 downto 1) = B"01100" then
-              alu_oper <= B"0100";
+              alu_oper <= B"0100" after 5 ns;
               
           --SLT, SLTU set less than
             elsif alu_func(5 downto 1) = B"10101" then
-                alu_oper <= B"1011";
+                alu_oper <= B"1011" after 5 ns;
               
           --AND
             elsif alu_func(5 downto 0) = B"100100" then
-              alu_oper <= B"0010";
+              alu_oper <= B"0010" after 5 ns;
                 
           --OR
             elsif alu_func(5 downto 0) = B"100101" then
-              alu_oper <= B"0011";
+              alu_oper <= B"0011" after 5 ns;
             end if;
           --J type (Opcode 00001x)                    not implementing
             elsif opcode(5 downto 1) = B"00001" then
@@ -171,14 +172,16 @@ begin  -- behavior
             null;
            -- I type (all opcodes except 000000, 00001x, and 0100xx)
             else
+              aluB_mux <= '1' after 5 ns;
             --ADDI
               if opcode(5 downto 1) = B"10000" then
-                alu_oper <= B"0000";
+                alu_oper <= B"0000" after 5 ns;
             --ANDI                    
               elsif opcode = B"001100" then
-                alu_oper <= B"0010";
+                alu_oper <= B"0010" after 5 ns;
               end if;
             end if;
+          alu_out_clock <= '1' after 30 ns;
         state := 4;
         when 4 => -- memory cycle,
           if  opcode = B"100011" then  -- load instruction:
