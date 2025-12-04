@@ -174,22 +174,31 @@ begin  -- behavior
             else
               aluB_mux <= '1' after 5 ns;
             --ADDI
-              if opcode(5 downto 1) = B"10000" then
+              if opcode(5 downto 1) = B"10000" or  then
                 alu_oper <= B"0000" after 5 ns;
             --ANDI                    
               elsif opcode = B"001100" then
                 alu_oper <= B"0010" after 5 ns;
+            --LW
+                if opcode = B"100011" then
+                  alu_oper <= B"0000" after 5 ns;
+                end if;
+            --SW
+                if opcode = B"101011" then
+                  alu_oper <= B"0000" after 5 ns;
+                end if;
               end if;
             end if;
           alu_out_clock <= '1' after 30 ns;
         state := 4;
         when 4 => -- memory cycle,
           if  opcode = B"100011" then  -- load instruction:
-            null; --add later!  
-               -- LMD <- DataMemory[ALU output] 
+            DM_readnotwrite <= '1' after 5 ns;
+            DM_clock <= '1' after 5 ns;
+
           elsif opcode = B"101011" then  -- store instruction:
-            null; -- add later!
-                -- DataMemory[ALU output] <- B 
+            DM_readnotwrite <= '0' after 5 ns;
+            DM_clock <= '1' after 5 ns;
             end if;
           state := 5; 
         when 5 =>  -- write-back cycle
