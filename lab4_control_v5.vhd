@@ -38,21 +38,19 @@ architecture behavior of mips_decoder is
             alu_func <= instruction(10 downto 0);
           
         -- J type (Opcode 00001x)
-          elsif instruction(30 downto 26) = B"00001" then
+          elsif instruction(31 downto 26) = B"00001" then
             immediate <= B"0000000000000000";
-
-        --Coprocessor instructions (opcode 0100xx)  not implementing
-          elsif instruction(29 downto 26) = B"0100" then
-            --do nothing
       
+          elsif instruction(31 downto 26) =B"101011" then
+            regOp1 <= instruction(25 downto 21);
+            regOp2 <= instruction(20 downto 16);
+            immediate <= instruction(15 downto 0);
         -- I type (all opcodes except 000000, 00001x, and 0100xx)
           else
             regOp1 <= instruction(25 downto 21);
             regDest <= instruction(20 downto 16);
             immediate <= instruction(15 downto 0);
-
-
-        end if;
+          end if;
 
   end process mips_decode;   
 
@@ -116,11 +114,11 @@ begin  -- behavior
             IM_clock <= '1' after  5 ns;
             npc_clock <= '1' after  5 ns;
             IR_clock <= '1' after  5 ns;
+            
             state := 2;       
          when 2 => -- decode cycle, decode instruction and read from dlx_register
-          
-          regA_index_mux <= '0' after  5 ns;
           reg_readnotwrite <= '1' after  5 ns;
+          regA_index_mux <= '0' after  5 ns;
           reg_clock <= '1' after  5 ns;
           regA_clock <= '1' after  15 ns;
           regB_clock <= '1' after  15 ns;
@@ -188,6 +186,7 @@ begin  -- behavior
             --SW
                 if opcode = B"101011" then
                   alu_oper <= B"0000" after 5 ns;
+                  aluB_mux <= '1' after 5 ns;
                 end if;
               end if;
             end if;
@@ -203,12 +202,11 @@ begin  -- behavior
             DM_readnotwrite <= '0' after 5 ns;
             DM_clock <= '1' after 5 ns;
             lmd_clock <= '1' after 25 ns;
-            end if;
+          end if;
           state := 5; 
         when 5 =>  -- write-back cycle
           --For ALU operations (reg-reg or reg-imm):  
-          if (opcode = B"000000" and
-            alu_func(5 downto 1) = B"00100") or opcode(5 downto 1) = B"00100" then
+          if (opcode = B"000000" and alu_func(5 downto 1) = B"10000") or opcode(5 downto 1) = B"00100" then
             write_mux <= '0' after 5 ns; -- set write_mux to 1 to write ALU output to reg
             reg_readnotwrite <= '0' after 5 ns; -- enable write to register file
           end if;
@@ -218,27 +216,14 @@ begin  -- behavior
             reg_readnotwrite <= '0' after 5 ns; -- enable write to register file
           end if;
           regA_index_mux <= '1' after 5 ns; -- select rt as destination register
-          reg_clock <= '1' after 5 ns; -- enable register file clock
+          reg_clock <= '1' after 15 ns; -- enable register file clock
           pc_clock <= '1' after 5 ns; --incremenet PC
           cond_out <= '1' after 5 ns;
-
-      --For all instructions  except taken branch 
-      -- 
-      --  PC  <- NPC 
-      -- 
-      --For  taken branch   
-      -- 
-      --  PC <- ALU output
           state := 1; 
          when others => null;
        end case;
      else
        if clock'event and clock = '0' then 
-
-        aluA_mux <= '0';
-        aluB_mux <= '0';
-        alu_signed <= '0';
-        write_mux <= '0';
         ir_clock <= '0';
         IM_clock <= '0';
         pc_clock <= '0';
@@ -249,11 +234,7 @@ begin  -- behavior
         regA_clock <= '0';
         regB_clock <= '0';
         DM_clock <= '0';
-        DM_readnotwrite <= '0';
         reg_clock <= '0';
-        reg_readnotwrite <= '0';
-        regA_index_mux <= '0';
-        cond_out <= '0';
        end if;
        
      end if;

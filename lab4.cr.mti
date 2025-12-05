@@ -101,6 +101,11 @@ Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 
 -- Compiling architecture behavior of sign_extend
 -- Loading entity sign_extend
 
+} {} {}} C:/Users/zoome/Documents/GitHub/comp-arch-lab4/bva.vhd {1 {vcom -work work -2002 -explicit -stats=none C:/Users/zoome/Documents/GitHub/comp-arch-lab4/bva.vhd
+Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+-- Loading package STANDARD
+-- Compiling package bv_arithmetic
+
 } {} {}} C:/Users/zoome/Documents/GitHub/comp-arch-lab4/index_mux.vhd {1 {vcom -work work -2002 -explicit -stats=none C:/Users/zoome/Documents/GitHub/comp-arch-lab4/index_mux.vhd
 Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
 -- Loading package STANDARD
@@ -108,9 +113,15 @@ Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 
 -- Compiling architecture behavior of index_mux
 -- Loading entity index_mux
 
-} {} {}} C:/Users/zoome/Documents/GitHub/comp-arch-lab4/bva.vhd {1 {vcom -work work -2002 -explicit -stats=none C:/Users/zoome/Documents/GitHub/comp-arch-lab4/bva.vhd
+} {} {}} C:/Users/zoome/Documents/GitHub/comp-arch-lab4/lab4_control_v5.vhd {2 {vcom -work work -2002 -explicit -stats=none C:/Users/zoome/Documents/GitHub/comp-arch-lab4/lab4_control_v5.vhd
 Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
 -- Loading package STANDARD
--- Compiling package bv_arithmetic
+-- Loading package bv_arithmetic
+-- Loading package dlx_types
+-- Compiling entity mips_decoder
+-- Compiling architecture behavior of mips_decoder
+** Warning: C:/Users/zoome/Documents/GitHub/comp-arch-lab4/lab4_control_v5.vhd(41): (vcom-1083) Implicit array operator "=" always returns FALSE (left length 6 is not equal to right length 5).
+-- Compiling entity mips_controller
+-- Compiling architecture behavior of mips_controller
 
 } {} {}}
